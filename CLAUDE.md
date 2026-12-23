@@ -67,6 +67,9 @@ on reload; a new visit starts at the start screen. Nothing leaves the device.
 5. Must fit a 320 px screen, with tap targets of at least 40 px.
 6. Keep saved progress readable: do not change the storage keys or formats without a migration.
 7. Pushing to `main` publishes the site once tests pass.
+8. The owner wants the site kept out of search engines and AI (2026-12-23): keep the `robots` meta tags,
+   and do not add descriptions for sharing, sitemaps or analytics. A `robots.txt` here would have no effect,
+   because crawlers read it only at the root of `gy293.github.io`.
 
 Run tests: `npm install && npm test`. In a Claude cloud session, do not install Playwright;
 link the preinstalled one instead:

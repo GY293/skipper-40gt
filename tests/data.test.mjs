@@ -134,3 +134,10 @@ test('second course: 146 questions, official answers, pictures and translation c
   assert.equal(V.en.groups.length, V.data.groups.length);
   assert.deepEqual(V.data.groups.flatMap(g => g[1]).sort((a, b) => a - b), V.data.topics.map((_, i) => i), 'every topic is in one section');
 });
+
+test('both pages ask search engines and AI crawlers to stay away', () => {
+  for (const html of [site, single]) {
+    const robots = html.match(/<meta name="robots" content="([^"]+)">/)[1];
+    for (const rule of ['noindex', 'nofollow', 'noarchive', 'nosnippet', 'noai']) assert.ok(robots.includes(rule), rule);
+  }
+});
