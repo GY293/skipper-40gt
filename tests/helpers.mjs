@@ -67,7 +67,7 @@ export async function newPage(browser, opts = {}) {
 /** The two courses: number of questions and the questions whose English text has Bulgarian on purpose. */
 export const COURSES = {
   k40: { count: 848, bulgarianOnPurpose: [...Array(10)].map((_, i) => 705 + i).concat([...Array(15)].map((_, i) => 823 + i)) },
-  vvpe: { count: 146, bulgarianOnPurpose: [69, 70, 71, 72, 73, 74, 75, 76] },
+  vvpe: { count: 146, bulgarianOnPurpose: [15, 16, 17, 18, 19, 20, 21, 22] },
 };
 
 /** Open the app, choose a course on the start screen and wait until it has rendered. */

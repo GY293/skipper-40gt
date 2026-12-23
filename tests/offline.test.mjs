@@ -28,7 +28,7 @@ test('installable and works offline after the first visit', { skip: IS_WEBKIT &&
   await page.reload();
   await page.waitForSelector('.course');
   await page.click('.course[data-course=vvpe] .btn.accent');
-  await page.evaluate(() => openNumber(69));
+  await page.evaluate(() => openNumber(15));
   await page.waitForFunction(() => document.querySelector('.plate img').naturalWidth > 0, null, { timeout: 5000 });
   await page.evaluate(() => openStart());
   await page.click('.course[data-course=k40] .btn.accent');

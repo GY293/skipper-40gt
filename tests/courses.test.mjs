@@ -41,7 +41,7 @@ test('progress, stars, notes, excluded, settings, exams and a running session ar
   await page.evaluate(() => { openNumber(5); choose([0, 1, 2, 3].find(k => k !== QQ(5).c)); store.qnote[5] = 'second'; save(); });
   await page.evaluate(() => { startSession('exam', examPick(), { k: 'exam' }); finish(); openStart(); });
   assert.deepEqual(await saved(page, 'kapitan40.v1'), first, 'first course untouched');
-  assert.equal((await saved(page, 'kapitan.vvpe.v1')).qnote[5], 'second');
+  assert.equal((await saved(page, 'kapitan.vvpe.v2')).qnote[5], 'second');
   assert.deepEqual([await seen(page, 'k40'), await seen(page, 'vvpe')], ['1', '1']);
   assert.equal(await page.locator('.course[data-course=k40] .live').count(), 1);
   assert.equal(await page.locator('.course[data-course=vvpe] .live').count(), 0);
@@ -49,7 +49,7 @@ test('progress, stars, notes, excluded, settings, exams and a running session ar
   await page.click('.course[data-course=vvpe] .btn.accent');
   await page.evaluate(() => { settingsOpen = true; goTab('more'); });
   await page.click('.panel .row .btn.quiet');
-  assert.deepEqual((await saved(page, 'kapitan.vvpe.v1')).stats, {});
+  assert.deepEqual((await saved(page, 'kapitan.vvpe.v2')).stats, {});
   assert.deepEqual(await saved(page, 'kapitan40.v1'), first);
   assert.deepEqual(page.errors, []);
   await page.ctx.close();
@@ -98,14 +98,40 @@ test('second course: practice exam split, answers never shuffled where they are 
   assert.deepEqual(await page.evaluate(() => examQuota(30)), [4, 11, 2, 5, 8]);
   await page.click('.card .btn.accent');
   assert.equal(await page.evaluate(() => store.session.ids.length), 30);
-  const bad = await page.evaluate(() => { const out = []; for (let i = 0; i < 20; i++) { for (const n of C.fixed) if (ansOrder(n).join() !== '0,1,2,3') out.push(n); if (ansOrder(81).length !== 2 || ansOrder(52).length !== 3) out.push('count'); } return out; });
+  const bad = await page.evaluate(() => { const out = []; for (let i = 0; i < 20; i++) { for (const n of C.fixed) if (ansOrder(n).join() !== '0,1,2,3') out.push(n); if (ansOrder(143).length !== 2 || ansOrder(122).length !== 3) out.push('count'); } return out; });
   assert.deepEqual(bad, []);
   // a key for an answer that does not exist does nothing
-  await page.evaluate(() => { store.session = null; openNumber(81); });
+  await page.evaluate(() => { store.session = null; openNumber(143); });
   await page.keyboard.press('4');
   assert.deepEqual(await page.evaluate(() => browse.ans), {});
   await page.keyboard.press('1');
   assert.equal(await page.evaluate(() => Object.keys(browse.ans).length), 1);
+  assert.deepEqual(page.errors, []);
+  await page.ctx.close();
+});
+
+test('second course: progress saved under the old numbers moves to the current ones, once', async () => {
+  const page = await newPage(browser);
+  await openApp(page, srv.url, 'bg', 'k40');
+  const old = {
+    v: 4, stats: { 1: [1, 0, 1], 15: [2, 1, 0], 69: [3, 0, 1], 146: [0, 1, 0] }, mem: { 69: [3, 5] }, star: { 77: 1 }, qnote: { 85: 'моя' },
+    excluded: { 68: 9 }, drawn: { 84: 2 }, hist: [[1, 30, 27, 90, 5]],
+    session: { mode: 'practice', ids: [69, 15, 10069], ans: { 69: 1 }, perm: { 69: [0, 1, 2, 3] }, flags: {}, i: 1, lab: { k: 'all' }, start: 1 },
+  };
+  await page.evaluate(o => localStorage.setItem('kapitan.vvpe.v1', JSON.stringify(o)), old);
+  await page.reload();
+  await page.evaluate(() => openCourse('vvpe'));
+  const get = () => page.evaluate(() => { const { stats, mem, star, qnote, excluded, drawn, hist, session: s } = store; return { stats, mem, star, qnote, excluded, drawn, hist, ids: s.ids, ans: s.ans, perm: s.perm, i: s.i }; });
+  const want = {
+    stats: { 1: [1, 0, 1], 85: [2, 1, 0], 15: [3, 0, 1], 84: [0, 1, 0] }, mem: { 15: [3, 5] }, star: { 139: 1 }, qnote: { 23: 'моя' },
+    excluded: { 138: 9 }, drawn: { 146: 2 }, hist: old.hist, ids: [15, 85, 10015], ans: { 15: 1 }, perm: { 15: [0, 1, 2, 3] }, i: 1,
+  };
+  assert.deepEqual(await get(), want);
+  await page.evaluate(() => save());
+  await page.reload();
+  await page.evaluate(() => openCourse('vvpe'));
+  assert.deepEqual(await get(), want, 'converted only once');
+  assert.deepEqual(await saved(page, 'kapitan.vvpe.v1'), old, 'the old copy is untouched');
   assert.deepEqual(page.errors, []);
   await page.ctx.close();
 });

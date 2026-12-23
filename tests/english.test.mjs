@@ -1,7 +1,7 @@
 // In English, no Bulgarian text may appear anywhere on screen, except the parts
 // that are Bulgarian on purpose: the "БГ" language button, the quoted Bulgarian
 // chart abbreviations (questions 823–837), the Nи/Nм/Nк labels (705–714) and the
-// route letters in the second course (questions 69–76).
+// route letters in the second course (questions 15–22).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { serve, launch, newPage, openApp, COURSES } from './helpers.mjs';

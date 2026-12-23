@@ -11,7 +11,7 @@ const at = f => path.join(ROOT, f);
 const site = fs.readFileSync(at('index.html'), 'utf8');
 
 const pics = [];
-const single = site.replace(/"([av][0-9_]+|q[0-9]+)":"(img\/[^"]+\.webp)"/g, (_, key, file) => {
+const single = site.replace(/"([aw][0-9_]+|q[0-9]+)":"(img\/[^"]+\.webp)"/g, (_, key, file) => {
   pics.push(file);
   return `"${key}":"data:image/webp;base64,${fs.readFileSync(at(file)).toString('base64')}"`;
 });

@@ -38,7 +38,7 @@ Users see a new version the second time they open the app, because the first ope
 | `index.html` | The whole app: styles, data and code. **The only file to edit by hand for the app** |
 | `captain_40_GT.html` | Generated. Same app as one file, pictures embedded as base64 |
 | `tools/build.mjs` | Generates the file above and the picture list `PICS` in `sw.js` |
-| `img/` | WebP pictures. `k40`: `q<N>` question, `a<N>_<k>` answer. `vvpe`: `v<N>` |
+| `img/` | WebP pictures. `k40`: `q<N>` question, `a<N>_<k>` answer. `vvpe`: `w<N>` |
 | `sw.js` | Offline cache. `CACHE` is its version |
 | `manifest.webmanifest`, `icon-*.png` | Installable app |
 | `tests/` | `node --test` + Playwright; `tests/README.md` lists what each file checks |
@@ -78,7 +78,8 @@ To add a course: add its data, an entry in `COURSES`, its texts and notes, an an
 | Key | Content |
 |---|---|
 | `kapitan40.v1` | Progress and settings of `k40` |
-| `kapitan.vvpe.v1` | Progress and settings of `vvpe` |
+| `kapitan.vvpe.v2` | Progress and settings of `vvpe` |
+| `kapitan.vvpe.v1` | Same with the old question numbers (first hours of 2026-12-23). Read once by `readSaved()` when `v2` is missing, never written |
 | `kapitan.app.v1` | Shared `{lang, theme}` |
 
 In `sessionStorage`, `kapitan.app.v1` holds the open course, so a reload stays in it; a new visit shows the start screen.
@@ -129,12 +130,16 @@ Official file "Водач на кораб до 40 БТ", dated 14.01.2016. Quest
 Official file https://www.marad.bg/sites/default/files/upload/documents/2019-10/VMK_sport_razvl_VVPE.xlsx,
 linked from https://www.marad.bg/bg/node/1250. Not stored here.
 - One sheet, from row 3: section (only on its first row), question, answers а–г. The correct one is bold blue (`FF0000FF`).
-  A picture is anchored one row **below** its question. The file has no numbers; the app numbers in file order.
+  A picture is anchored one row **below** its question. The file has no numbers.
+- **Numbering: exactly as shown on https://captain-questionnaire-beta.netlify.app/course/3** (Обучение → Всички теми,
+  "Въпрос N / 146"), at the owner's request. Do not go back to the file order. The site groups by topic, so neither its
+  internal `ID` nor the file order is the number: file 1–14 → 1–14, 69–76 → 15–22, 85–146 → 23–84, 15–68 → 85–138, 77–84 → 139–146.
+  All 146 pages compared on 2026-12-23: number, text, answers and picture match.
 - Checked on 2026-12-23: all 146 answers match the file and an independent set
   (https://captain-questionnaire-beta.netlify.app/course/3). Every picture was reviewed against its answer; only white margins were cropped.
-- Only two or three answers: 52, 53, 55, 61, 81, 83, 115, 116, 117, 120.
-- Never shuffled, because the answers refer to letters: 51, 69–76. Bulgarian letters on purpose in English: 69–76.
-- Fairway drawings (69–76): red and white bank signs mark the right bank, green ones the left bank. That gives the
+- Only two or three answers: 53, 54, 55, 58, 122, 123, 125, 131, 143, 145.
+- Never shuffled, because the answers refer to letters: 15–22, 121. Bulgarian letters on purpose in English: 15–22.
+- Fairway drawings (15–22): red and white bank signs mark the right bank, green ones the left bank. That gives the
   direction of travel, and with it the side on which to leave each buoy.
 - "Обща подготовка" is split into four topics in the app for convenience.
 
