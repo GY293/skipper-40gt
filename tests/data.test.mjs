@@ -141,3 +141,7 @@ test('both pages ask search engines and AI crawlers to stay away', () => {
     for (const rule of ['noindex', 'nofollow', 'noarchive', 'nosnippet', 'noai']) assert.ok(robots.includes(rule), rule);
   }
 });
+
+test('the descriptions stay neutral, so the project is hard to find by its topic', () => {
+  for (const f of ['README.md', 'manifest.webmanifest']) assert.ok(!/въпрос|изпит|exam|question|skipper|водач/i.test(f === 'README.md' ? read(f) : JSON.parse(read(f)).description), f);
+});

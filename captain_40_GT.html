@@ -196,9 +196,6 @@ td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums;w
 #zoom[hidden]{display:none}
 #zoom img{width:min(100%,560px);max-height:92vh;object-fit:contain;background:#fff;padding:12px;border-radius:4px;image-rendering:auto}
 @media (max-width:420px){h1{font-size:1.8rem}.qtext{font-size:1.18rem}body{font-size:16px}}
-.langbar{display:flex;justify-content:flex-end;padding-top:14px}
-.seg.sm button{min-height:36px;padding:4px 12px;font-size:.9rem}
-.langbar+.masthead{padding-top:18px}
 .qtools{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 .langbtn{min-height:40px;min-width:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:4px;background:var(--paper);color:var(--muted);font-size:.9rem;font-weight:600;letter-spacing:.04em}
 .langbtn:hover{border-color:var(--ink);color:var(--ink)}
@@ -215,7 +212,6 @@ html{-webkit-tap-highlight-color:transparent}
 button,label,input,select,summary{touch-action:manipulation}
 #app{padding-left:max(16px,var(--sl));padding-right:max(16px,var(--sr));padding-bottom:calc(48px + var(--sb))}
 .bar{padding-top:max(12px,var(--st))}
-.langbar{padding-top:max(14px,var(--st))}
 .startbar{padding-bottom:calc(12px + var(--sb))}
 input,select{font-size:max(16px,1em)}
 .exsel{font-size:16px}
@@ -238,7 +234,6 @@ details[open]>summary::before{transform:rotate(45deg)}
 .notes dd{margin:2px 0 0;color:var(--muted);max-width:38rem;line-height:1.45}
 @media (max-width:420px){.masthead{padding:22px 0 18px}.block{padding:22px 0}.score{font-size:2.7rem}.btn{padding:11px 16px}.nav .btn{flex:1 1 auto;min-width:8rem}.nav .right{flex:1 1 auto}.nav .right .btn{width:100%}}
 @media (max-width:420px){.row>.btn{flex:1 1 auto}}
-.seg.sm button{min-height:44px}
 .bar-top .langbtn{min-height:40px}
 .selall{min-height:44px}
 .exlist .pick{display:flex;align-items:center;justify-content:center;min-width:44px;min-height:44px;margin:0 -6px 0 -12px;cursor:pointer;flex:none}
@@ -250,7 +245,6 @@ details[open]>summary::before{transform:rotate(45deg)}
 @media (max-height:500px) and (orientation:landscape){.plate img{max-height:52vh}.bar{position:static}}
 details[open]>summary::before{margin-top:-.35em}
 @media (max-width:420px){.startbar .btn{flex:1 1 auto}}
-.langbar{gap:8px;align-items:center}
 .themebtn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1.5px solid var(--ink);border-radius:4px;background:var(--paper);color:var(--ink)}
 .field .seg{flex:none}
 .field .seg button{padding:6px 10px;font-size:.9rem;min-height:40px}
@@ -526,21 +520,18 @@ bg:{
   learnH:'Учи',learnP:'Умният преговор сам избира какво да повториш сега.',bySections:'По раздели',
   tSeen:'видени',tMast:'научени',tExam:'средно от изпитите',details:'Подробно',
   practicePageP:'Избери раздели или не избирай нищо, за да минеш през всички въпроси.',
-  moreH:'Още',moreExcl:n=>n?n+' изключени':'няма изключени',about:'За приложението',quickH:'Бързо начало',smartBtn:n=>'Умен преговор ('+n+')',weakBtn:n=>'Слаби места ('+n+')',weakNone:'Слаби места: още няма сгрешени въпроси.',
+  moreH:'Още',moreExcl:n=>n?n+' изключени':'няма изключени',quickH:'Бързо начало',smartBtn:n=>'Умен преговор ('+n+')',weakBtn:n=>'Слаби места ('+n+')',weakNone:'Слаби места: още няма сгрешени въпроси.',
   quickP:'Умният преговор първо дава сгрешените, после тези, на които им е дошло времето, после нови. Научените (3 пъти поред вярно) идват рядко. Слабите места са въпросите, които най-често грешиш. И двата следват избраните раздели, ако има такива.',
   smartL:'Умен преговор',weakL:'Слаби места',pmodeLbl:'Начин',pmQuiz:'С отговори',pmCards:'Карти',fStar:'Със звезда',
   showAns:'Покажи отговора',knew:'Знаех',didnt:'Не знаех',cardAns:'Верен отговор',cardMiss:'Отбелязано като „Не знаех“.',cardHint:'Помисли за отговора, после го покажи.',
-  starOn:'Махни звездата',starOff:'Сложи звезда',noteBtn:'Бележка',noteAdd:'Добави бележка',notePh:'Твоя бележка към този въпрос…',noteLbl:'Твоята бележка',
+  starOn:'Махни звездата',starOff:'Сложи звезда',noteAdd:'Добави бележка',notePh:'Твоя бележка към този въпрос…',noteLbl:'Твоята бележка',
   related:'Подобни въпроси:',exRelated:k=>'Изключи и подобните ('+k+')',exRelatedDone:'Изключени',toQuiz:'Към упражнението',
   findH:'Намери въпрос',findP:n=>'Напиши номер от 1 до '+n+' или дума от въпроса или отговорите, на български или английски.',findPh:'Номер или дума',findNone:'Няма въпроси с тази дума.',findMore:(a,b)=>'Показани '+a+' от '+b+'. Напиши по-точна дума.',findShort:'Напиши поне 2 букви.',
   secH:'По раздели',thSeen:'Видени',thAcc:'Верни',thMast:'Научени',secNote:'„Верни“ е делът верни при последния опит. „Научени“ са въпросите, отговорени вярно 3 пъти поред.',
   histH:'История на изпитите',histNone:'Още няма направени изпити. Тук ще се появят резултатите и колко си готов.',ready:(a,p,k,m)=>'Последните '+k+' изпита: средно '+a+'%, издържани '+p+' от '+k+'.'+(m?' Готов си, ако средното е стабилно над '+m+'%.':''),
   histPass:'издържан',histFail:'неиздържан',
   sAuto:'Следващ въпрос автоматично след верен отговор',
-  instH:'Инсталирай като приложение',instDone:'Работиш в инсталираното приложение. То работи и без интернет.',instBtn:'Инсталирай',
-  instIOS:'На iPhone: отвори тази страница в Safari, натисни бутона „Сподели“ (квадрат със стрелка) и избери „Добави към началния екран“.',
-  instAndroid:'На Android: в Chrome отвори менюто ⋮ и избери „Инсталирай приложението“ или „Добави към началния екран“.',
-  instFile:'Сега страницата е отворена като файл. За да се инсталира като приложение на телефон, трябва да е качена на уеб адрес (например безплатно в Netlify или GitHub Pages) и отворена оттам. Стъпките са в README файла към пакета с приложението.',toDark:'Включи тъмна тема',toLight:'Включи светла тема',sTheme:'Тема',thAuto:'Като устройството',thLight:'Светла',thDark:'Тъмна',
+  toDark:'Включи тъмна тема',toLight:'Включи светла тема',sTheme:'Тема',thAuto:'Като устройството',thLight:'Светла',thDark:'Тъмна',
   examRunning:'Имаш започнат изпит',practiceRunning:'Имаш започнато упражнение',
   resumeLine:(l,d,t,ex)=>l+': отговорени '+d+' от '+t+'.'+(ex?' Времето продължава да тече.':''),
   cont:'Продължи',finishSee:'Приключи и виж резултата',cancel:'Откажи',
@@ -549,17 +540,14 @@ bg:{
   examNote:'Броят въпроси в изпита може да се смени от „Настройки“, но процентът за всяка тема остава същият. Това важи, докато в темата има достатъчно неизключени въпроси. Ако в някоя тема са изключени твърде много, тя дава толкова въпроса, колкото са ѝ останали, а дяловете на другите теми се увеличават съответно, за да се събере пълният брой.',
   examCapped:l=>'Сега: '+l+' '+(l.includes(',')?'нямат':'няма')+' достатъчно неизключени въпроси, затова другите теми получават повече.',
   examShort:(a,b)=>'Има само '+a+' неизключени въпроса, затова изпитът ще е от '+a+' вместо '+b+'.',startExam:'Започни изпит',
-  practice:'Упражнение',practiceP:'Верният отговор се показва веднага след всеки въпрос. Избери раздели, за да учиш само тях, или не избирай нищо, за да минеш през всички.',
+  practice:'Упражнение',
   orderLbl:'Ред на въпросите',seq:'Поред',rand:'Разбъркани',whichLbl:'Кои въпроси',fAll:'Всички',fNew:'Неотговаряни',fWrong:'Сгрешени',
   allSections:'Всички раздели',startAll:n=>'Започни с всички въпроси ('+n+')',startSelN:n=>'Започни с избраните ('+n+')',clearSel:'Изчисти избора',noneSelHint:'Нищо не е избрано, затова ще минеш през всички раздели. Избери раздели, за да учиш само тях.',
-  dlH:'Свали файла',dlP:'Запази копие на това приложение като един HTML файл, например за друго устройство или за без интернет. Напредъкът не влиза във файла, той остава в този браузър.',dlBtn:'Свали HTML файла',dlFail:'Свалянето не стана. Нужен е интернет; ако файлът е отворен като преглед, отвори го в браузър и опитай пак.',deselAll:'махни всички',selAll:'избери всички',
+  dlBtn:'Свали HTML файла',dlFail:'Свалянето не стана. Нужен е интернет; ако файлът е отворен като преглед, отвори го в браузър и опитай пак.',deselAll:'махни всички',selAll:'избери всички',
   nSections:n=>n+' раздела',
-  nInSel:n=>n+' '+pl(n,'въпрос','въпроса')+' в избраните раздели',noneInSel:'Няма такива въпроси в избраните раздели.',
-  byNum:'Въпрос по номер',byNumP:n=>'Напиши номер от официалния списък, от 1 до '+n+', и отвори точно този въпрос. Оттам можеш да минаваш към предишния и следващия.',
-  numLabel:'Номер на въпрос',openQ:'Отвори въпроса',
-  exH:'Изключени въпроси',exHomeP:n=>n+' '+pl(n,'изключен въпрос','изключени въпроса')+'. Те не се показват в упражненията и в изпита.',
-  exHomeNone:'Няма изключени въпроси. Отбележи „Изключи въпроса“ над някой въпрос, за да не се показва повече в упражненията и в изпита.',
-  exManage:'Виж и управлявай изключените',exOpen:'Отвори списъка',
+  noneInSel:'Няма такива въпроси в избраните раздели.',
+  openQ:'Отвори въпроса',
+  exH:'Изключени въпроси',
   progress:'Напредък',rightW:' верни, ',wrongW:' сгрешени при последния опит',of:(a,b)=>a+' от '+b,
   settings:'Настройки',sExamN:'Брой въпроси в изпита',sExamMin:'Време за изпита (минути)',sPass:'Нужни верни отговори (%)',sShuffle:'Разбърквай реда на отговорите',sExpl:'Показвай пояснение след отговора',
   sNote:'По подразбиране изпитът е 60 въпроса за 60 минути с праг 85%. При друг брой въпроси разпределението по теми се запазва в същите пропорции.',
@@ -626,21 +614,18 @@ en:{
   learnH:'Study',learnP:'Smart review picks what you should repeat now.',bySections:'By section',
   tSeen:'seen',tMast:'mastered',tExam:'exam average',details:'Details',
   practicePageP:'Pick sections, or pick nothing to go through all questions.',
-  moreH:'More',moreExcl:n=>n?n+' excluded':'none excluded',about:'About',quickH:'Quick start',smartBtn:n=>'Smart review ('+n+')',weakBtn:n=>'Weak spots ('+n+')',weakNone:'Weak spots: no wrong answers yet.',
+  moreH:'More',moreExcl:n=>n?n+' excluded':'none excluded',quickH:'Quick start',smartBtn:n=>'Smart review ('+n+')',weakBtn:n=>'Weak spots ('+n+')',weakNone:'Weak spots: no wrong answers yet.',
   quickP:'Smart review gives the questions you got wrong first, then those that are due again, then new ones. Mastered questions (right 3 times in a row) come up rarely. Weak spots are the questions you get wrong most often. Both follow the selected sections, if any.',
   smartL:'Smart review',weakL:'Weak spots',pmodeLbl:'Mode',pmQuiz:'Answer',pmCards:'Flashcards',fStar:'Starred',
   showAns:'Show answer',knew:'Knew it',didnt:'Didn\'t know',cardAns:'Correct answer',cardMiss:'Marked as "Didn\'t know".',cardHint:'Think of the answer, then reveal it.',
-  starOn:'Remove star',starOff:'Star this question',noteBtn:'Note',noteAdd:'Add note',notePh:'Your note on this question…',noteLbl:'Your note',
+  starOn:'Remove star',starOff:'Star this question',noteAdd:'Add note',notePh:'Your note on this question…',noteLbl:'Your note',
   related:'Similar questions:',exRelated:k=>'Exclude with similar ('+k+')',exRelatedDone:'Excluded',toQuiz:'Back to practice',
   findH:'Find a question',findP:n=>'Type a number from 1 to '+n+' or a word from the question or answers, in Bulgarian or English.',findPh:'Number or word',findNone:'No questions with that word.',findMore:(a,b)=>'Showing '+a+' of '+b+'. Type a more specific word.',findShort:'Type at least 2 letters.',
   secH:'By section',thSeen:'Seen',thAcc:'Correct',thMast:'Mastered',secNote:'"Correct" is the share right on the last attempt. "Mastered" are questions answered right 3 times in a row.',
   histH:'Exam history',histNone:'No exams taken yet. Results and how ready you are will appear here.',ready:(a,p,k,m)=>'Last '+k+' exams: average '+a+'%, passed '+p+' of '+k+'.'+(m?' You are ready when the average stays above '+m+'%.':''),
   histPass:'passed',histFail:'failed',
   sAuto:'Go to the next question automatically after a correct answer',
-  instH:'Install as an app',instDone:'You are using the installed app. It also works offline.',instBtn:'Install',
-  instIOS:'On iPhone: open this page in Safari, tap the Share button (square with an arrow) and choose "Add to Home Screen".',
-  instAndroid:'On Android: in Chrome open the ⋮ menu and choose "Install app" or "Add to Home screen".',
-  instFile:'The page is open as a file right now. To install it as an app on a phone, it has to be put on a web address (for example free on Netlify or GitHub Pages) and opened from there. The steps are in the README file in the app package.',toDark:'Switch to dark theme',toLight:'Switch to light theme',sTheme:'Theme',thAuto:'Match device',thLight:'Light',thDark:'Dark',
+  toDark:'Switch to dark theme',toLight:'Switch to light theme',sTheme:'Theme',thAuto:'Match device',thLight:'Light',thDark:'Dark',
   examRunning:'You have an exam in progress',practiceRunning:'You have a practice session in progress',
   resumeLine:(l,d,t,ex)=>l+': '+d+' of '+t+' answered.'+(ex?' The clock is still running.':''),
   cont:'Continue',finishSee:'Finish and see the result',cancel:'Discard',
@@ -649,17 +634,14 @@ en:{
   examNote:'The number of exam questions can be changed in "Settings", but the percentage for each topic stays the same. This holds as long as a topic has enough questions that are not excluded. If too many are excluded in a topic, it gives as many questions as it has left, and the shares of the other topics are raised accordingly so the full number is reached.',
   examCapped:l=>'Right now: '+l+' '+(l.includes(',')?'do':'does')+' not have enough non-excluded questions, so the other topics get more.',
   examShort:(a,b)=>'Only '+a+' questions are not excluded, so the exam will have '+a+' instead of '+b+'.',startExam:'Start exam',
-  practice:'Practice',practiceP:'The correct answer is shown right after each question. Pick sections to study only those, or pick nothing to go through all of them.',
+  practice:'Practice',
   orderLbl:'Question order',seq:'In order',rand:'Shuffled',whichLbl:'Which questions',fAll:'All',fNew:'Unanswered',fWrong:'Answered wrong',
   allSections:'All sections',startAll:n=>'Start with all questions ('+n+')',startSelN:n=>'Start with selected ('+n+')',clearSel:'Clear selection',noneSelHint:'Nothing is selected, so you will go through all sections. Pick sections to study only those.',
-  dlH:'Download the file',dlP:'Save a copy of this app as a single HTML file, for example for another device or for offline use. Your progress is not included in the file; it stays in this browser.',dlBtn:'Download HTML file',dlFail:'The download did not work. It needs an internet connection; if the file is open as a preview, open it in a browser and try again.',deselAll:'clear all',selAll:'select all',
+  dlBtn:'Download HTML file',dlFail:'The download did not work. It needs an internet connection; if the file is open as a preview, open it in a browser and try again.',deselAll:'clear all',selAll:'select all',
   nSections:n=>n+' sections',
-  nInSel:n=>n+' '+pl(n,'question','questions')+' in the selected sections',noneInSel:'No such questions in the selected sections.',
-  byNum:'Question by number',byNumP:n=>'Type a number from the official list, from 1 to '+n+', to open exactly that question. From there you can move to the previous and next ones.',
-  numLabel:'Question number',openQ:'Open question',
-  exH:'Excluded questions',exHomeP:n=>n+' excluded '+pl(n,'question','questions')+'. They are not shown in practice or in the exam.',
-  exHomeNone:'No excluded questions. Tick "Exclude question" above any question to stop it appearing in practice and in the exam.',
-  exManage:'View and manage excluded',exOpen:'Open the list',
+  noneInSel:'No such questions in the selected sections.',
+  openQ:'Open question',
+  exH:'Excluded questions',
   progress:'Progress',rightW:' correct, ',wrongW:' wrong on the last attempt',of:(a,b)=>a+' of '+b,
   settings:'Settings',sExamN:'Number of exam questions',sExamMin:'Exam time (minutes)',sPass:'Correct answers needed (%)',sShuffle:'Shuffle the answer order',sExpl:'Show explanation after answering',
   sNote:'By default the exam is 60 questions in 60 minutes with an 85% pass mark. With a different number of questions the topic split keeps the same proportions.',
@@ -713,7 +695,6 @@ if(MQ){const f=()=>{if(store.theme==='auto'&&view!=='quiz'&&view!=='browse')rend
 const SUN='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>';
 const MOON='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>';
 function themeBtn(){const d=isDark();const b=h('button',{type:'button',class:'themebtn','aria-label':d?t('toLight'):t('toDark'),title:d?t('toLight'):t('toDark'),onclick:()=>setTheme(isDark()?'light':'dark')});b.innerHTML=d?SUN:MOON;return b;}
-function langSeg(){return h('div',{class:'langbar'},themeBtn(),h('div',{class:'seg sm',role:'group','aria-label':t('langLabel')},[['bg','Български'],['en','English']].map(([v,l])=>h('button',{type:'button',lang:v,'aria-pressed':String(store.lang===v),onclick:()=>setLang(v)},l))));}
 function langBtn(){return h('button',{type:'button',class:'langbtn',lang:EN_ON()?'bg':'en','aria-label':t('switchTo'),title:t('switchTo'),onclick:()=>setLang(EN_ON()?'bg':'en')},t('switchShort'));}
 
 const NOTES_BG=[
@@ -721,6 +702,7 @@ const NOTES_BG=[
 ["Двата курса","Приложението отваря екрана „Избери курс“. С бутона „‹ Курсове“ горе вляво се връщаш там по всяко време. Напредъкът, изпитите, звездите, бележките, изключените въпроси и настройките са отделни за всеки курс; езикът и темата са общи."],
 ["Менюто долу","Начало: изпит, умен преговор и кратък напредък. Упражнение: избор на раздели и начин. Напредък: по раздели и история на изпитите. Търси: въпрос по номер или дума и изключените въпроси. Още: настройки, инсталиране, сваляне и това ръководство."],
 ["Изпит","60 въпроса за 60 минути, нужни са 85% верни. Въпросите се теглят по теми в процентите от „Разпределение по теми“ в картата „Изпит“. 19-те въпроса за устойчивост и плавучест, които официалният файл оставя без тема, се броят към „Морско дело“. Броят, времето и прагът се сменят от „Настройки“. Процентите остават същите, докато в темата има достатъчно неизключени въпроси; ако няма, другите теми получават повече. Верните отговори се виждат чак в резултата. Изборът е случаен, но първо излизат въпросите, които най-рядко са били в предишни изпити, така че всички въпроси от темата минават, преди някой да се повтори."],
+["Прекъснат изпит или упражнение","Ако затвориш приложението или смениш курса, започнатото се пази и се продължава от „Начало“. Времето на изпита продължава да тече; ако изтече междувременно, изпитът се предава сам с дадените отговори. „Прекрати“ по време на изпит го отказва без резултат. Във всеки курс се пази само едно започнато нещо: ново начало заменя старото."],
 ["Упражнение","Верният отговор и пояснението се показват веднага след всеки въпрос. Може да минеш през всички въпроси или само през избрани раздели, поред или разбъркани, и да оставиш само неотговаряните или сгрешените."],
 ["Умен преговор и слаби места","Умният преговор помни как си отговорил на всеки въпрос. Първо дава сгрешените, после тези, на които им е дошло времето (след 1 ден, след 3 дни), после нови. Научените (3 пъти поред вярно) идват на всеки 10 дни. Сгрешен въпрос се връща още веднъж след няколко въпроса. „Слаби места“ дава въпросите, които най-често грешиш, и допълва от разделите, в които се справяш най-зле. Броят е 25."],
 ["Карти","Вместо да избираш от четири отговора, виждаш въпроса, мислиш и натискаш „Покажи отговора“. После отбелязваш „Знаех“ или „Не знаех“. Отбелязаното се брои в напредъка като верен или грешен отговор."],
@@ -733,7 +715,8 @@ const NOTES_BG=[
 ["Език","Езикът се сменя с бутона EN/БГ горе вдясно, до всеки въпрос или от „Още → Настройки“. Напредъкът и изключените въпроси са общи за двата езика."],
 ["Клавиатура","На компютър: 1–4 или А–Г избират отговор, стрелките сменят въпроса. При картите интервал показва отговора, 1 е „Знаех“, 2 е „Не знаех“."],
 ["Приложение","Приложението е на адрес gy293.github.io/skipper-40gt и може да се инсталира на компютър, Android и iPhone като отделно приложение, което работи и без интернет. Стъпките за компютър, Android и iPhone са в „Още → Инсталирай и свали“."],
-["Напредък","Пази се само в този браузър на това устройство. Изчистването на данните на браузъра го изтрива."]]],
+["Обновяване","Инсталираното приложение се обновява само, когато има интернет: новата версия се изтегля при отваряне и се вижда при следващото. Сваленият HTML файл не се обновява; свали го отново."],
+["Напредък","Пази се само в този браузър на това устройство. Изчистването на данните на браузъра го изтрива. „Изчисти напредъка“ в „Настройки“ маха отговорите, наученото и историята на изпитите само в отворения курс; звездите, бележките, изключените въпроси и настройките остават."]]],
 ["За съдържанието",[
 ["Източник","Въпросите, отговорите и картинките са от файла „Водач на кораб до 40 БТ“ на ИА „Морска администрация“ от 14.01.2016 г. Номерата са същите като във файла."],
 ["Раздели","Официалният файл няма раздели. Разделите тук са добавени за удобство. 19 въпроса за устойчивост и плавучест са без тема във файла; тук са в „Морско дело“ като „Устойчивост и плавучест“, защото в изпита се броят там."],
@@ -750,6 +733,7 @@ const NOTES_EN=[
 ["The two courses","The app opens on the \"Choose a course\" screen. The \"‹ Courses\" button at the top left takes you back there at any time. Progress, exams, stars, notes, excluded questions and settings are separate for each course; language and theme are shared."],
 ["The bottom menu","Home: exam, smart review and a short progress view. Practice: choose sections and mode. Progress: by section and exam history. Search: a question by number or word, and the excluded questions. More: settings, install, download and this guide."],
 ["Exam","60 questions in 60 minutes, 85% correct needed. Questions are drawn by topic using the percentages under \"Topic split\" in the Exam card. The 19 stability and buoyancy questions that the official file leaves without a topic count towards \"Seamanship\". The number, time and pass mark can be changed in \"Settings\". The percentages stay the same as long as a topic has enough questions that are not excluded; if not, the other topics get more. The correct answers are shown only in the result. The choice is random, but questions that have appeared least often in earlier exams come first, so every question in a topic comes up before any repeats."],
+["Interrupted exam or practice","If you close the app or switch courses, what you started is kept and can be continued from \"Home\". The exam clock keeps running; if it runs out meanwhile, the exam is submitted with the answers given. \"Stop\" during an exam discards it without a result. Each course keeps only one started session: a new one replaces the old."],
 ["Practice","The correct answer and the explanation appear right after each question. Go through all questions or only selected sections, in order or shuffled, and keep only the unanswered or the wrongly answered ones."],
 ["Smart review and weak spots","Smart review remembers how you answered each question. It gives the ones you got wrong first, then those that are due again (after 1 day, after 3 days), then new ones. Mastered questions (right 3 times in a row) come back every 10 days. A missed question comes back once more a few questions later. \"Weak spots\" gives the questions you get wrong most often and fills up from the sections where you do worst. The size is 25."],
 ["Flashcards","Instead of choosing from four answers, you see the question, think, and tap \"Show answer\". Then you mark \"Knew it\" or \"Didn't know\". This counts in your progress as a right or wrong answer."],
@@ -762,7 +746,8 @@ const NOTES_EN=[
 ["Language","Switch the language with the БГ/EN button at the top right, next to each question, or in \"More → Settings\". Progress and excluded questions are shared between the two languages."],
 ["Keyboard","On a computer: 1–4 or A–D pick an answer, the arrow keys change the question. In flashcards, space shows the answer, 1 is \"Knew it\", 2 is \"Didn't know\"."],
 ["App","The app is at gy293.github.io/skipper-40gt and can be installed on a computer, Android and iPhone as a separate app that also works offline. The steps for computer, Android and iPhone are in \"More → Install and download\"."],
-["Progress","It is stored only in this browser on this device. Clearing the browser's data deletes it."]]],
+["Updates","The installed app updates itself when there is internet: a new version is fetched when you open it and shows the next time. The downloaded HTML file does not update; download it again."],
+["Progress","It is stored only in this browser on this device. Clearing the browser's data deletes it. \"Clear progress\" in \"Settings\" removes the answers, mastered questions and exam history of the open course only; stars, notes, excluded questions and settings stay."]]],
 ["About the content",[
 ["Source","The questions, answers and pictures are from the file \"Skipper of a vessel up to 40 GT\" of the Bulgarian Maritime Administration Executive Agency, dated 14.01.2016. The numbers are the same as in the file."],
 ["Sections","The official file has no sections. The sections here were added for convenience. 19 questions on stability and buoyancy have no topic in the file; here they are under \"Seamanship\" as \"Stability and buoyancy\", because the exam counts them there."],
