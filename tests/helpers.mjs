@@ -64,10 +64,18 @@ export async function newPage(browser, opts = {}) {
   return page;
 }
 
-/** Open the app and wait until it has rendered. */
-export async function openApp(page, url, lang) {
+/** The two courses: number of questions and the questions whose English text has Bulgarian on purpose. */
+export const COURSES = {
+  k40: { count: 848, bulgarianOnPurpose: [...Array(10)].map((_, i) => 705 + i).concat([...Array(15)].map((_, i) => 823 + i)) },
+  vvpe: { count: 146, bulgarianOnPurpose: [69, 70, 71, 72, 73, 74, 75, 76] },
+};
+
+/** Open the app, choose a course on the start screen and wait until it has rendered. */
+export async function openApp(page, url, lang, course = 'k40') {
   await page.goto(url);
-  await page.waitForSelector('.tabbar, .card', { timeout: 30000 });
+  await page.waitForSelector('.course', { timeout: 30000 });
+  await page.click(`.course[data-course=${course}] .btn.accent`);
+  await page.waitForSelector('.tabbar');
   if (lang) await page.evaluate(l => setLang(l), lang);
 }
 

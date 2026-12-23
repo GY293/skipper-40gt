@@ -17,8 +17,8 @@ test('installable and works offline after the first visit', { skip: IS_WEBKIT &&
   await page.waitForFunction(() => navigator.serviceWorker.controller, null, { timeout: 20000 });
   // wait until all pictures are saved
   const savedPictures = () => page.evaluate(async () => { const k = await caches.keys(); if (!k.length) return 0; const c = await caches.open(k[0]); return (await c.keys()).filter(r => r.url.includes('/img/')).length; });
-  for (let t = 0; t < 120 && (await savedPictures()) < 258; t++) await page.waitForTimeout(500);
-  assert.equal(await savedPictures(), 258, 'all pictures saved for offline use');
+  for (let t = 0; t < 120 && (await savedPictures()) < 322; t++) await page.waitForTimeout(500);
+  assert.equal(await savedPictures(), 322, 'all pictures saved for offline use');
 
   const cdp = await page.ctx.newCDPSession(page);
   const { installabilityErrors } = await cdp.send('Page.getInstallabilityErrors');
@@ -26,7 +26,12 @@ test('installable and works offline after the first visit', { skip: IS_WEBKIT &&
 
   await page.ctx.setOffline(true);
   await page.reload();
-  await page.waitForSelector('.card');
+  await page.waitForSelector('.course');
+  await page.click('.course[data-course=vvpe] .btn.accent');
+  await page.evaluate(() => openNumber(69));
+  await page.waitForFunction(() => document.querySelector('.plate img').naturalWidth > 0, null, { timeout: 5000 });
+  await page.evaluate(() => openStart());
+  await page.click('.course[data-course=k40] .btn.accent');
   await page.click('.card .btn.accent');
   assert.equal(await page.evaluate(() => store.session.ids.length), 60);
   for (const n of [538, 567, 820]) {

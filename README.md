@@ -1,8 +1,8 @@
 # Капитан до 40 БТ · Skipper up to 40 GT
 
-Тренажор за изпита „Водач на кораб до 40 БТ“ – всички 848 официални въпроса, на български и английски, работи без интернет и се инсталира на iPhone и Android.
+Тренажор с два курса: „Водач на кораб до 40 БТ“ (848 официални въпроса) и „Водач на малък кораб за спорт и развлечение по ВВПЕ“ (146 официални въпроса). На български и английски, работи без интернет и се инсталира на iPhone и Android.
 
-Trainer for the "Skipper up to 40 GT" exam – all 848 official questions, in Bulgarian and English, works offline and installs on iPhone and Android.
+Trainer with two courses: "Skipper up to 40 GT" (848 official questions) and "Small vessel for sport and recreation on the European inland waterways" (146 official questions). In Bulgarian and English, works offline and installs on iPhone and Android.
 
 **▶ https://gy293.github.io/skipper-40gt/**
 
@@ -15,6 +15,9 @@ Trainer for the "Skipper up to 40 GT" exam – all 848 official questions, in Bu
 ## Български
 
 ### Какво има
+- Начален екран за избор на курс; напредъкът се пази отделно за всеки.
+- Курс „Малък кораб по ВВПЕ“: 146 въпроса, 64 картинки, пробен изпит с 30 въпроса за 30 минути. Официалният тест включва и други въпроси; виж „Забележки“ в приложението.
+- Курс „Капитан до 40 БТ“:
 - Всичките 848 въпроса от официалния файл на ИА „Морска администрация“ (14.01.2016), с картинките и верните отговори.
 - Изпит: 60 въпроса за 60 минути, праг 85%, разпределени по теми в проценти.
 - Упражнение по раздели, „Умен преговор“, „Слаби места“, карти, звезди и бележки.
@@ -39,6 +42,9 @@ Trainer for the "Skipper up to 40 GT" exam – all 848 official questions, in Bu
 ## English
 
 ### What's inside
+- A start screen to choose the course; progress is kept separately for each.
+- "Small vessel, inland waterways": 146 questions, 64 pictures, a practice exam of 30 questions in 30 minutes. The official test also includes other questions; see "Notes" in the app.
+- "Skipper up to 40 GT":
 - All 848 questions from the official file of the Bulgarian Maritime Administration Executive Agency (14.01.2016), with pictures and correct answers.
 - Exam: 60 questions in 60 minutes, 85% pass mark, split by topic in fixed percentages.
 - Practice by section, smart review, weak spots, flashcards, stars and notes.

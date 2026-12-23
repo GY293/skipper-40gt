@@ -1,15 +1,15 @@
 // In English, no Bulgarian text may appear anywhere on screen, except the parts
 // that are Bulgarian on purpose: the "БГ" language button, the quoted Bulgarian
-// chart abbreviations (questions 823–837) and the Nи/Nм/Nк labels (705–714).
+// chart abbreviations (questions 823–837), the Nи/Nм/Nк labels (705–714) and the
+// route letters in the second course (questions 69–76).
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { serve, launch, newPage, openApp } from './helpers.mjs';
+import { serve, launch, newPage, openApp, COURSES } from './helpers.mjs';
 
 let srv, browser;
 before(async () => { srv = await serve(); browser = await launch(); });
 after(async () => { await browser.close(); await srv.close(); });
 
-const ALLOWED_Q = new Set([...Array(10)].map((_, i) => 705 + i).concat([...Array(15)].map((_, i) => 823 + i)));
 
 function cyrillicOnScreen(page) {
   return page.evaluate(() => {
@@ -29,9 +29,10 @@ function cyrillicOnScreen(page) {
 }
 const strip = s => s.replace(/БГ/g, '').replace(/Капитан 40 БТ/g, '');
 
-test('every screen in English is free of Bulgarian text', async () => {
+for (const [course, { count, bulgarianOnPurpose }] of Object.entries(COURSES)) {
+test(`${course}: every screen in English is free of Bulgarian text`, async () => {
   const page = await newPage(browser);
-  await openApp(page, srv.url, 'en');
+  await openApp(page, srv.url, 'en', course);
   const found = {};
   const check = async name => { const c = (await cyrillicOnScreen(page)).filter(s => /[А-Яа-яЁё]/.test(strip(s))); if (c.length) found[name] = c.slice(0, 3); };
   for (const tab of ['home', 'practice', 'stats', 'find', 'more']) {
@@ -43,28 +44,31 @@ test('every screen in English is free of Bulgarian text', async () => {
   await page.evaluate(() => { [5, 6].forEach(n => setEx(n, true)); exSel = new Set(); view = 'excluded'; render(); });
   await check('excluded');
   // questions that are Bulgarian on purpose are left out of this exam
-  await page.evaluate(allowed => { store.excluded = {}; allowed.forEach(n => { store.excluded[n] = 1; }); startSession('exam', examPick(), { k: 'exam' }); showGrid = true; render(); }, [...ALLOWED_Q]);
+  await page.evaluate(allowed => { store.excluded = {}; allowed.forEach(n => { store.excluded[n] = 1; }); startSession('exam', examPick(), { k: 'exam' }); showGrid = true; render(); }, bulgarianOnPurpose);
   await check('exam');
   await page.evaluate(() => finish());
   await check('result');
+  await page.evaluate(() => openStart());
+  await check('start');
   assert.deepEqual(found, {}, 'Bulgarian text in the English version');
   await page.ctx.close();
 });
 
-test('all 848 questions in English (text, answers, explanation) are free of Bulgarian, except the intended ones', async () => {
+test(`${course}: all questions in English (text, answers, explanation) are free of Bulgarian, except the intended ones`, async () => {
   const page = await newPage(browser);
-  await openApp(page, srv.url, 'en');
-  const bad = await page.evaluate(allowed => {
+  await openApp(page, srv.url, 'en', course);
+  const bad = await page.evaluate(([allowed, count]) => {
     const out = [];
     openNumber(1);
-    for (let n = 1; n <= 848; n++) {
+    for (let n = 1; n <= count; n++) {
       choose(BYN.get(n).c);
       const txt = document.querySelector('main').innerText.replace(/БГ/g, '');
       if (/[А-Яа-яЁё]/.test(txt) && !allowed.includes(n)) out.push(n);
-      if (n < 848) go(1);
+      if (n < count) go(1);
     }
     return out;
-  }, [...ALLOWED_Q]);
+  }, [bulgarianOnPurpose, count]);
   assert.deepEqual(bad, []);
   await page.ctx.close();
 });
+}
